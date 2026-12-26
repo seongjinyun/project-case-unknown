@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using CaseUnknown.CaseSystem;
 using CaseUnknown.Chat;
+using CaseUnknown.Horror;
 using CaseUnknown.Network.Core;
 using CaseUnknown.Network.Lobby;
 using CaseUnknown.Roles;
@@ -164,6 +166,62 @@ internal static class Program
         ulong[] whisperPair = ChatRoutingRules.ResolveWhisperRecipients(0UL, 3UL);
         Assert(whisperPair.Length == 2 && whisperPair[0] == 0UL && whisperPair[1] == 3UL,
             "Whisper routes ONLY to sender and target");
+
+        // 8. CaseGeneratorAndValidator (truth-first + public solvability)
+        var template = CaseGeneratorAndValidator.CreateDefaultManorTemplate();
+        var truth = CaseGeneratorAndValidator.GenerateCase("case-001", template, 2UL, new ulong[] { 0UL, 1UL, 3UL });
+        var validation = CaseGeneratorAndValidator.ValidateCase(truth, new ulong[] { 0UL, 1UL, 2UL, 3UL });
+        Assert(validation.IsValid, "Generated manor case passes contradiction & solvability validation");
+        var npcCulpritCheck = CaseGeneratorAndValidator.ValidateCase(truth, new ulong[] { 0UL, 1UL, 3UL });
+        Assert(!npcCulpritCheck.IsValid, "Validation rejects culprit not in active player list (NPC cannot be culprit)");
+
+        // 9. EvidenceTamperService (culprit-only, cap, cooldown, residue clue)
+        var tamper = new EvidenceTamperService(maxTampers: 1, cooldownSeconds: 45);
+        var now = new DateTime(2026, 12, 26, 16, 0, 0, DateTimeKind.Utc);
+        var invAttempt = tamper.TryTamperEvidence(truth, 0UL, "ev_pub_fuse_log", now);
+        Assert(!invAttempt.Succeeded, "Investigator cannot tamper with evidence");
+        var culpritAttempt = tamper.TryTamperEvidence(truth, 2UL, "ev_pub_fuse_log", now);
+        Assert(culpritAttempt.Succeeded && culpritAttempt.SpawnedResidue != null && culpritAttempt.SpawnedResidue.Visibility == EvidenceVisibility.Public,
+            "Culprit tamper succeeds and spawns public residue clue");
+        var capAttempt = tamper.TryTamperEvidence(truth, 2UL, "ev_pub_fuse_log", now.AddSeconds(60));
+        Assert(!capAttempt.Succeeded, "Tamper enforces max tamper cap");
+
+        // 10. VotingSystem (90s final vote, 30s tie-break revote, win conditions)
+        var voting = new VotingSystem();
+        var players = new ulong[] { 0UL, 1UL, 2UL, 3UL };
+        voting.StartFinalVote(players);
+        voting.SubmitVote(0UL, 2UL);
+        voting.SubmitVote(1UL, 2UL);
+        voting.SubmitVote(2UL, 1UL);
+        voting.SubmitVote(3UL, 1UL);
+        var tieRes = voting.Resolve(culpritClientId: 2UL);
+        Assert(tieRes.Outcome == VoteOutcomeType.TieBreakRequired && tieRes.TiedCandidateIds.Count == 2,
+            "Tie on final vote triggers tie-break revote");
+
+        voting.StartTieBreakVote(players, tieRes.TiedCandidateIds);
+        voting.SubmitVote(0UL, 2UL);
+        voting.SubmitVote(1UL, 2UL);
+        voting.SubmitVote(2UL, 1UL);
+        voting.SubmitVote(3UL, 1UL);
+        Assert(voting.Resolve(2UL).Outcome == VoteOutcomeType.CulpritWinsTieAfterRevote,
+            "Tie after revote gives Culprit the win");
+
+        voting.StartFinalVote(players);
+        voting.SubmitVote(0UL, 2UL);
+        voting.SubmitVote(1UL, 2UL);
+        voting.SubmitVote(3UL, 2UL);
+        Assert(voting.Resolve(2UL).Outcome == VoteOutcomeType.InvestigatorsWin,
+            "Correct culprit accusation gives Investigators the win");
+
+        Assert(voting.Resolve(2UL, timedOut: true).Outcome == VoteOutcomeType.CulpritWinsTimeout,
+            "Timeout gives Culprit the win");
+
+        // 11. HorrorEventScheduler (fairness guarantee)
+        var horror = new HorrorEventScheduler();
+        var sharedEv = horror.TriggerSharedEvent(HorrorEventKind.LightingFlicker, "fuse_room", now);
+        var hallEv = horror.TriggerPlayerSpecificEvent(1UL, "corridor", now);
+        Assert(!sharedEv.AltersEvidenceTruth && !hallEv.AltersEvidenceTruth && horror.EventLog.Count == 2,
+            "Horror events log cleanly and never alter evidence truth");
 
         Console.WriteLine($"SUMMARY: {_passed} passed, {_failed} failed");
         return _failed == 0 ? 0 : 1;
