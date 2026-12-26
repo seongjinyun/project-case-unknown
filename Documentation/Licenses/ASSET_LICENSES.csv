@@ -1,1 +1,18 @@
-asset_name,author,source_url,license,download_date,modified,notes
+asset_name,author,source_url,license,commercial_use,attribution_required,download_date,modified,notes
+Quaternius Ultimate Modular Characters,Quaternius,https://quaternius.com/packs/ultimatemodularcharacters.html,CC0 1.0,Yes,No,2026-12-26,No,후보 등록(미다운로드) - 플레이어/NPC 모듈러 캐릭터
+Quaternius Universal Base Characters,Quaternius,https://quaternius.com/packs/universalbasecharacters.html,CC0 1.0,Yes,No,2026-12-26,No,후보 등록(미다운로드) - Universal Animation Library 호환
+Quaternius Universal Animation Library (Standard),Quaternius,https://quaternius.itch.io/universal-animation-library,CC0 1.0,Yes,No,2026-12-26,No,후보 등록(미다운로드) - 무료 Standard 버전 120+ 애니메이션
+Quaternius Universal Animation Library 2,Quaternius,https://quaternius.itch.io/universal-animation-library-2,CC0 1.0,Yes,No,2026-12-26,No,후보 등록(미다운로드) - 다운로드 시 LICENSE.txt 재확인
+KayKit Furniture Bits,Kay Lousberg,https://kaylousberg.itch.io/furniture-bits,CC0 1.0,Yes,No,2026-12-26,No,후보 등록(미다운로드) - 저택 실내 가구 50+ 모델 / 단일 아틀라스
+Kenney Furniture Kit (GLB Pack),Kenney (GLB repack by Eclair Assets),https://eclair-assets.itch.io/furniture-kit-glb-pack-140-free-cc0-3d-models,CC0 1.0,Yes,No,2026-12-26,No,후보 등록(미다운로드) - 실내 보조 가구 140종
+Kenney Graveyard Kit,Kenney,https://kenney-assets.itch.io/graveyard-kit,CC0 1.0,Yes,No,2026-12-26,No,후보 등록(미다운로드) - 창밖 외부/호러 소품 80+ 모델
+Kenney Retro Urban Kit,Kenney,https://kenney-assets.itch.io/retro-urban-kit,CC0 1.0,Yes,No,2026-12-26,No,후보 등록(미다운로드) - 추후 타 사건 맵 확장용
+Kenney UI Pack,Kenney,https://kenney-assets.itch.io/ui-pack,CC0 1.0,Yes,No,2026-12-26,No,후보 등록(미다운로드) - 프로토타입 UI 요소 400+ 스프라이트
+Kenney Interface Sounds,Kenney,https://github.com/Calinou/kenney-interface-sounds,CC0 1.0,Yes,No,2026-12-26,No,후보 등록(미다운로드) - UI 효과음 100종
+Poly Haven Textures,Poly Haven,https://polyhaven.com/textures,CC0 1.0,Yes,No,2026-12-26,No,후보 등록(미다운로드) - 보조 1K PBR 텍스처(Plaster/Wood/Metal)
+ambientCG Surface Materials,Lennart Demes (ambientCG),https://ambientcg.com/list,CC0 1.0,Yes,No,2026-12-26,No,후보 등록(미다운로드) - 보조 1K 타일링 텍스처
+Adobe Mixamo Animations,Adobe,https://www.mixamo.com/,Royalty-Free (Adobe TOU),Yes (embedded in game),No,2026-12-26,No,후보 등록(미다운로드) - 에셋 단독 재배포 금지 / Adobe ID 필요
+Freesound SFX (CC0 selected),Various (Freesound),https://freesound.org/,CC0 1.0 (개별 필터 필수),Yes,No (CC-BY 선택 시 Yes),2026-12-26,No,개별 다운로드 파일마다 라이선스 확인 후 별도 행 추가 필수
+Pretendard,Kil Hyung-jin / Orioncactus,https://github.com/orioncactus/pretendard,SIL OFL 1.1,Yes,License text inclusion recommended,2026-12-26,No,주 UI/채팅 한글 폰트
+Noto Sans KR,Google / Adobe,https://fonts.google.com/noto/specimen/Noto+Sans+KR,SIL OFL 1.1,Yes,License text inclusion recommended,2026-12-26,No,폴백 한글 폰트
+Lucide Icons,Lucide Icons and Contributors,https://github.com/lucide-icons/lucide,ISC,Yes,License text inclusion required,2026-12-26,No,UI 미니멀 아이콘 세트
