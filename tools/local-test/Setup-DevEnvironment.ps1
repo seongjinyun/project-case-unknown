@@ -9,14 +9,18 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$ConfigPath = (Join-Path $PSScriptRoot "local-test.config.json"),
+    [string]$ConfigPath = "",
     [switch]$DryRun,
     [switch]$InstallMissing
 )
 
 $ErrorActionPreference = "Stop"
 
-$repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
+$scriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
+if ([string]::IsNullOrWhiteSpace($ConfigPath)) { $ConfigPath = Join-Path $scriptDir "local-test.config.json" }
+
+
+$repoRoot = (Resolve-Path (Join-Path $scriptDir "..\..")).Path
 $config = Get-Content $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
 
 $setupLogDir = Join-Path $repoRoot "logs\setup"

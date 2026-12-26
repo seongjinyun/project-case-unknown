@@ -4,7 +4,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$ConfigPath = (Join-Path $PSScriptRoot "local-test.config.json"),
+    [string]$ConfigPath = "",
     [string]$InstanceId = "build-client-1",
     [ValidateSet("local", "steam480")]
     [string]$TestMode = "local",
@@ -14,7 +14,11 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-$repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
+$scriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
+if ([string]::IsNullOrWhiteSpace($ConfigPath)) { $ConfigPath = Join-Path $scriptDir "local-test.config.json" }
+
+
+$repoRoot = (Resolve-Path (Join-Path $scriptDir "..\..")).Path
 $config = Get-Content $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
 
 $exePath = Join-Path $repoRoot (Join-Path $config.localBuildDir $config.localExecutableName)
