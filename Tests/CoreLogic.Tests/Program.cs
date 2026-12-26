@@ -216,12 +216,25 @@ internal static class Program
         Assert(voting.Resolve(2UL, timedOut: true).Outcome == VoteOutcomeType.CulpritWinsTimeout,
             "Timeout gives Culprit the win");
 
-        // 11. HorrorEventScheduler (fairness guarantee)
+        // 11. 호러 이벤트 스케줄러 (공정성 보장)
         var horror = new HorrorEventScheduler();
         var sharedEv = horror.TriggerSharedEvent(HorrorEventKind.LightingFlicker, "fuse_room", now);
         var hallEv = horror.TriggerPlayerSpecificEvent(1UL, "corridor", now);
         Assert(!sharedEv.AltersEvidenceTruth && !hallEv.AltersEvidenceTruth && horror.EventLog.Count == 2,
             "Horror events log cleanly and never alter evidence truth");
+
+        // 12. 개인 메모 로컬 저장소 (네트워크 미전송)
+        string tempMemoPath = System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"cu_memo_test_{Guid.NewGuid():N}.txt");
+        var memoStore = new LocalMemoStore(tempMemoPath);
+        Assert(!memoStore.AddEntry("   "), "Rejects blank memo entry");
+        Assert(memoStore.AddEntry("22:15 퓨즈실 근처 발소리"), "Saves valid local memo entry");
+        var reloadedStore = new LocalMemoStore(tempMemoPath);
+        reloadedStore.LoadFromDisk();
+        Assert(reloadedStore.Entries.Count == 1 && reloadedStore.Entries[0] == "22:15 퓨즈실 근처 발소리",
+            "Reloads local memo entry from disk");
+        reloadedStore.Clear();
+        Assert(!System.IO.File.Exists(tempMemoPath) && reloadedStore.Entries.Count == 0,
+            "Clear removes local memo file and entries");
 
         Console.WriteLine($"SUMMARY: {_passed} passed, {_failed} failed");
         return _failed == 0 ? 0 : 1;

@@ -95,7 +95,7 @@ namespace CaseUnknown.CaseSystem
     }
 
     /// <summary>
-    /// Host-only secret case truth. NEVER replicate this object directly to clients.
+    /// 호스트 전용 비공개 사건 진실. 클라이언트로 직접 복제하지 않는다.
     /// </summary>
     public sealed class CaseTruth
     {

@@ -12,12 +12,10 @@ namespace CaseUnknown.Roles
     }
 
     /// <summary>
-    /// Host-side role assignment core (pure C#).
-    /// Guarantees:
-    /// - Exactly 1 Culprit chosen randomly from ALL connected players (including host).
-    /// - All other players are Investigators.
-    /// - Callers retrieve ONLY a specific player's own role via GetRoleForClient.
-    /// - No logging of secret role identities.
+    /// 호스트 측 역할 배정 코어(순수 C#).
+    /// - 호스트 포함 전체 참가자 중 정확히 1명을 무작위로 범인으로 선정한다.
+    /// - 나머지는 모두 조사관으로 배정한다.
+    /// - GetRoleForClient는 해당 플레이어 본인의 역할만 반환하며 로그에 비밀 역할을 출력하지 않는다.
     /// </summary>
     public sealed class RoleAssignmentCore
     {
@@ -77,7 +75,7 @@ namespace CaseUnknown.Roles
         }
 
         /// <summary>
-        /// Server-internal check only. Do not expose to client UI prior to match end.
+        /// 서버 내부 판정 전용. 게임 종료 전 클라이언트 UI에 노출하지 않는다.
         /// </summary>
         public bool IsCulpritServerOnly(ulong clientId)
         {

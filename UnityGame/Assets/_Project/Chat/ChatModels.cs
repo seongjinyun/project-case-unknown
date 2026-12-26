@@ -29,7 +29,7 @@ namespace CaseUnknown.Chat
     }
 
     /// <summary>
-    /// Pure C# chat routing validation rules (separate from case truth data).
+    /// 순수 C# 채팅 라우팅 검증 규칙(사건 진실 데이터와 분리).
     /// </summary>
     public static class ChatRoutingRules
     {

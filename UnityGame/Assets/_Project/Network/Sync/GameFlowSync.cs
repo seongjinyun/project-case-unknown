@@ -14,8 +14,8 @@ namespace CaseUnknown.Network.Sync
     }
 
     /// <summary>
-    /// Host-authoritative replication of the high-level public match phase.
-    /// Does NOT replicate secret case truth or culprit identity until ResultReveal.
+    /// 공개 게임 진행 단계를 호스트 권한으로 동기화한다.
+    /// ResultReveal 전까지 사건 진실이나 범인 ID를 복제하지 않는다.
     /// </summary>
     public sealed class GameFlowSync : NetworkBehaviour
     {

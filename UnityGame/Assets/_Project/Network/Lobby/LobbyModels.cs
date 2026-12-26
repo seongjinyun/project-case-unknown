@@ -49,7 +49,7 @@ namespace CaseUnknown.Network.Lobby
     }
 
     /// <summary>
-    /// Pure C# lobby validation rules (reusable in unit tests without Unity runtime).
+    /// Unity 런타임 없이 단위 테스트에서 재사용 가능한 순수 C# 로비 검증 규칙.
     /// </summary>
     public static class LobbyRules
     {

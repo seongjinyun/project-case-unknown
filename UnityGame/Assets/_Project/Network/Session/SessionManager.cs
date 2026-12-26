@@ -17,8 +17,7 @@ namespace CaseUnknown.Network.Session
     }
 
     /// <summary>
-    /// Host-authoritative session manager handling player join/leave, duplicate connection checks,
-    /// ready flags, match start validation, and clean shutdown when the host leaves.
+    /// 플레이어 입퇴장, 중복 접속 차단, 준비 상태, 게임 시작 검증, 호스트 종료 처리를 담당하는 호스트 권한 세션 매니저.
     /// </summary>
     public sealed class SessionManager : MonoBehaviour
     {

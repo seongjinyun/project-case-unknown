@@ -9,8 +9,7 @@ namespace CaseUnknown.Network.Core
     }
 
     /// <summary>
-    /// Centralizes network constants and separates development (App ID 480)
-    /// from production Steam configuration.
+    /// 네트워크 상수를 중앙 관리하며 개발용(App ID 480)과 출시용 Steam 설정을 분리한다.
     /// </summary>
     public static class NetworkConfig
     {
@@ -19,7 +18,7 @@ namespace CaseUnknown.Network.Core
         public const int MaxPlayersPerLobby = 6;
         public const int EarlyDevMinPlayers = 2;
 
-        // Prevents App ID 480 lobby pollution from other developers.
+        // App ID 480 공용 테스트 환경에서 타 게임 로비와 섞이는 것을 방지한다.
         public const string LobbyGameKey = "cu_game";
         public const string LobbyGameValue = "project_case_unknown";
         public const string LobbyVersionKey = "cu_ver";

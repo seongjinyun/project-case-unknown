@@ -15,8 +15,8 @@ namespace CaseUnknown.Network.Sync
     }
 
     /// <summary>
-    /// Replicates ONLY public player info (display name, ready, presence, transform).
-    /// NEVER store culprit role or private clues inside NetworkVariables here.
+    /// 공개 플레이어 정보(닉네임, 준비 상태, 활동 상태, 위치)만 복제한다.
+    /// 범인 역할이나 개인 단서를 이 NetworkVariable에 저장하지 않는다.
     /// </summary>
     public sealed class PlayerNetworkState : NetworkBehaviour
     {

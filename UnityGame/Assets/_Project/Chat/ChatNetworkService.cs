@@ -6,10 +6,9 @@ using Unity.Netcode;
 namespace CaseUnknown.Chat
 {
     /// <summary>
-    /// Handles global chat and 1:1 whisper delivery.
-    /// Whispers are delivered ONLY to sender and target via ClientRpcParams.
-    /// Does NOT provide any host command to broadcast private whispers publicly.
-    /// Chat data is kept strictly separate from secret case truth data.
+    /// 전체 채팅 및 1:1 귓속말 전달을 담당한다.
+    /// 귓속말은 ClientRpcParams로 송신자와 수신자에게만 전달하며, 호스트 임의 전체 공개 기능은 제공하지 않는다.
+    /// 채팅 데이터는 사건 진실 데이터와 엄격히 분리한다.
     /// </summary>
     public sealed class ChatNetworkService : NetworkBehaviour
     {

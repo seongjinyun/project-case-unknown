@@ -5,11 +5,9 @@ using System.Linq;
 namespace CaseUnknown.CaseSystem
 {
     /// <summary>
-    /// Truth-first case generator and logical consistency validator.
-    /// Order:
-    /// 1) Scenario template -> 2) Case truth -> 3) Culprit timeline
-    /// -> 4) Objective public evidence + residue + NPC witness statements
-    /// -> 5) Optional private clues -> 6) Contradiction & solvability validation.
+    /// 진실 우선 사건 생성기 및 논리적 일관성 검증기.
+    /// 순서: 1) 시나리오 템플릿 → 2) 사건 진실 → 3) 범인 타임라인
+    /// → 4) 객관적 공용 증거/잔여 흔적/NPC 목격 진술 → 5) 선택적 개인 단서 → 6) 모순 및 해결 가능성 검증.
     /// </summary>
     public static class CaseGeneratorAndValidator
     {
@@ -79,7 +77,7 @@ namespace CaseUnknown.CaseSystem
                     isTamperable: false)
             };
 
-            // Optional private clue: speeds up deduction, never strictly required to solve.
+            // 선택적 개인 단서: 추리 속도를 높이지만 없어도 사건 해결이 가능해야 한다.
             ulong firstInvestigator = investigatorClientIds[0];
             var privateClue = new EvidenceItem(
                 evidenceId: "ev_priv_glove_fiber",
@@ -135,14 +133,14 @@ namespace CaseUnknown.CaseSystem
                 result.Errors.Add("CulpritClientId must belong to an active player (NPC cannot be culprit).");
             }
 
-            // Public clues alone must be sufficient to solve the case.
+            // 개인 단서가 없어도 공용 단서만으로 사건을 해결할 수 있어야 한다.
             int publicCount = truth.AllEvidence.Count(e => e.Visibility == EvidenceVisibility.Public);
             if (publicCount < 2)
             {
                 result.Errors.Add("At least 2 public objective evidence items are required so private clues are optional.");
             }
 
-            // Every tamperable evidence must define a valid residue clue for reverse tracing.
+            // 조작 가능한 모든 증거에는 역추적용 잔여 흔적 단서가 정의되어야 한다.
             foreach (var ev in truth.AllEvidence.Where(e => e.IsTamperable))
             {
                 if (string.IsNullOrWhiteSpace(ev.ResidueEvidenceId)
@@ -152,13 +150,13 @@ namespace CaseUnknown.CaseSystem
                 }
             }
 
-            // Must have at least one NPC witness corroborating the crime window.
+            // 범행 시간대를 뒷받침하는 NPC 목격 진술이 최소 1개 이상 필요하다.
             if (!truth.NpcStatements.Any(w => w.PointsToCulpritTimeline))
             {
                 result.Errors.Add("At least one NPC witness statement must align with the culprit timeline.");
             }
 
-            // CulpritOnly evidence must never be assigned to an investigator.
+            // 범인 전용 단서가 조사관에게 배정되면 오류로 처리한다.
             foreach (var ev in truth.AllEvidence.Where(e => e.Visibility == EvidenceVisibility.CulpritOnly))
             {
                 if (ev.AssignedClientId.HasValue && ev.AssignedClientId.Value != truth.CulpritClientId)

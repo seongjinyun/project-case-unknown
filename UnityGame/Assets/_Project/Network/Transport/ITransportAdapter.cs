@@ -9,8 +9,8 @@ namespace CaseUnknown.Network.Transport
     }
 
     /// <summary>
-    /// Abstraction layer between NGO and concrete transport packages so
-    /// Steam Networking Sockets (SDR) can be swapped in after Unity 6 verification.
+    /// Unity 6 호환성 검증 후 Steam Networking Sockets(SDR) Transport로 교체할 수 있도록
+    /// NGO와 실제 Transport 패키지 사이를 추상화하는 인터페이스.
     /// </summary>
     public interface ITransportAdapter
     {

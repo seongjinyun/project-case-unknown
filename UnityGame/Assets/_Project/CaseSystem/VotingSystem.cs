@@ -32,12 +32,10 @@ namespace CaseUnknown.CaseSystem
     }
 
     /// <summary>
-    /// Enforces approved voting rules:
-    /// - 1 final vote (90s)
-    /// - Tie -> 1 tie-break revote (30s) among tied candidates
-    /// - Tie again -> Culprit wins
-    /// - Timeout / wrong accusation -> Culprit wins
-    /// - Correct culprit accusation -> Investigators win
+    /// 승인된 최종 투표 규칙을 강제한다.
+    /// - 최종 투표 1회(90초)
+    /// - 동점 시 동점자 대상 재투표 1회(30초)
+    /// - 재동점/시간 초과/오답 시 범인 승리, 정답 지목 시 조사관 승리
     /// </summary>
     public sealed class VotingSystem
     {

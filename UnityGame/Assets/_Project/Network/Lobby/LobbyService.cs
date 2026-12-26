@@ -9,8 +9,7 @@ using Steamworks;
 namespace CaseUnknown.Network.Lobby
 {
     /// <summary>
-    /// Manages Steam Lobby creation, public listing with App ID 480 pollution filters,
-    /// joining, leaving, friend invites, and random matchmaking foundation.
+    /// Steam Lobby 생성, App ID 480 오염 방지 필터 목록 조회, 참가/나가기, 친구 초대 및 랜덤 매칭 기반을 관리한다.
     /// </summary>
     public sealed class LobbyService : MonoBehaviour
     {
@@ -67,7 +66,7 @@ namespace CaseUnknown.Network.Lobby
         {
 #if STEAMWORKS_NET
             _pendingRandomJoin = joinRandomIfFound;
-            // Filter out unrelated App ID 480 (SpaceWar) lobbies.
+            // App ID 480(SpaceWar) 공용 로비 오염을 걸러내기 위한 고유 필터 적용
             SteamMatchmaking.AddRequestLobbyListStringFilter(
                 NetworkConfig.LobbyGameKey,
                 NetworkConfig.LobbyGameValue,

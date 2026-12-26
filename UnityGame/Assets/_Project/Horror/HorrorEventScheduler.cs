@@ -37,9 +37,9 @@ namespace CaseUnknown.Horror
     }
 
     /// <summary>
-    /// Host-side scheduler for non-jumpscare psychological horror events.
-    /// Fairness guarantee: horror events NEVER alter evidence truth or culprit identity.
-    /// Logs event occurrences (without secret role info) for QA verification.
+    /// 비점프스케어 심리적 호러 이벤트용 호스트 스케줄러.
+    /// 공정성 보장: 호러 이벤트는 증거 진위나 범인 정체를 절대 변경하지 않는다.
+    /// QA 검증용 로그에는 비공개 역할 정보를 포함하지 않는다.
     /// </summary>
     public sealed class HorrorEventScheduler
     {

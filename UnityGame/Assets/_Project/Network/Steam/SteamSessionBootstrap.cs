@@ -8,9 +8,8 @@ using Steamworks;
 namespace CaseUnknown.Network.Steam
 {
     /// <summary>
-    /// Handles Steamworks API initialization, user identity lookup, callback pumping,
-    /// disconnect reporting, and graceful shutdown.
-    /// Uses STEAMWORKS_NET define so the project stays compilable prior to package import.
+    /// Steamworks API 초기화, 사용자 정보 조회, 콜백 처리, 연결 끊김 감지 및 종료를 담당한다.
+    /// 패키지 설치 전에도 컴파일되도록 STEAMWORKS_NET 심볼로 분리한다.
     /// </summary>
     public sealed class SteamSessionBootstrap : MonoBehaviour
     {

@@ -9,11 +9,10 @@ using CaseUnknown.Network.Steam;
 namespace CaseUnknown.Network.Core
 {
     /// <summary>
-    /// Bootstraps single-PC multiplayer testing:
-    /// - Unity Editor defaults to Host.
-    /// - Built executable defaults to Client.
-    /// - LocalLoopback mode skips Steam initialization so same-PC instances never collide on Steam auth.
-    /// - Writes instance-specific diagnostic logs (never logging secret role or case truth).
+    /// 단일 PC 멀티플레이 테스트 부트스트래퍼:
+    /// - Unity Editor는 기본 Host, 빌드 실행 파일은 기본 Client로 동작한다.
+    /// - LocalLoopback 모드에서는 Steam 초기화를 건너뛰어 계정 충돌을 방지한다.
+    /// - 비공개 역할/사건 진실은 로그에 기록하지 않는다.
     /// </summary>
     public sealed class LocalTestBootstrapper : MonoBehaviour
     {
@@ -35,7 +34,7 @@ namespace CaseUnknown.Network.Core
             string[] args = Environment.GetCommandLineArgs();
             ActiveOptions = LocalTestConfig.ParseArgs(args, Application.isEditor);
 
-            // Preserve inspector defaults if CLI did not override.
+            // CLI 인수가 없을 경우 인스펙터 기본값을 유지한다.
             if (!HasArgPrefix(args, "--test-mode="))
             {
                 ActiveOptions.TestMode = defaultTestMode;

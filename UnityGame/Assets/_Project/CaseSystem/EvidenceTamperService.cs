@@ -19,11 +19,9 @@ namespace CaseUnknown.CaseSystem
     }
 
     /// <summary>
-    /// Host-authoritative handler for the culprit's limited evidence tampering.
-    /// Enforces:
-    /// - Only the assigned culprit can tamper.
-    /// - Strict max count cap and cooldown between actions.
-    /// - Every tamper leaves a traceable residue clue for investigators.
+    /// 범인의 제한적 증거 조작을 호스트 권한으로 검증·처리한다.
+    /// - 배정된 범인만 조작 가능, 최대 횟수 및 쿨다운 제한 적용.
+    /// - 조작 시 반드시 조사관이 역추적할 수 있는 잔여 흔적 단서를 남긴다.
     /// </summary>
     public sealed class EvidenceTamperService
     {

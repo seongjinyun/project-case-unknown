@@ -5,8 +5,8 @@ using Unity.Netcode;
 namespace CaseUnknown.Roles
 {
     /// <summary>
-    /// Delivers each player's assigned role privately via targeted ClientRpcParams.
-    /// Does NOT replicate roles through public NetworkVariables or write culprit IDs to logs.
+    /// 배정된 역할을 ClientRpcParams로 각 플레이어에게만 개별 전송한다.
+    /// 공개 NetworkVariable 복제 및 개발 로그 내 범인 ID 출력을 금지한다.
     /// </summary>
     public sealed class RoleNetworkService : NetworkBehaviour
     {

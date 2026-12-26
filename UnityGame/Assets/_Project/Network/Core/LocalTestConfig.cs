@@ -6,14 +6,14 @@ namespace CaseUnknown.Network.Core
     public enum NetworkTestMode
     {
         /// <summary>
-        /// Uses Unity Transport on localhost without Steamworks initialization.
-        /// Recommended for single-PC Host (Editor) + Client (Build) testing.
+        /// Steamworks 초기화 없이 localhost Unity Transport를 사용한다.
+        /// 단일 PC에서 Editor(Host) + Build(Client) 테스트할 때 권장된다.
         /// </summary>
         LocalLoopback,
 
         /// <summary>
-        /// Uses Steam Lobby / Steamworks (App ID 480 in development).
-        /// Two instances sharing the same Steam account may collide or fail auth.
+        /// Steam Lobby 및 Steamworks(개발 시 App ID 480)를 사용한다.
+        /// 동일 Steam 계정으로 두 인스턴스를 실행하면 충돌하거나 인증이 실패할 수 있다.
         /// </summary>
         SteamAppId480
     }
@@ -36,9 +36,8 @@ namespace CaseUnknown.Network.Core
     }
 
     /// <summary>
-    /// Pure C# helper for single-PC multi-instance testing:
-    /// separates LocalLoopback vs Steam testing, parses CLI args,
-    /// and generates per-instance log file paths.
+    /// 단일 PC 다중 인스턴스 테스트용 순수 C# 도우미:
+    /// LocalLoopback/Steam 모드를 분리하고 CLI 인수를 파싱하며 인스턴스별 로그 경로를 생성한다.
     /// </summary>
     public static class LocalTestConfig
     {
