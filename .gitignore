@@ -12,3 +12,5 @@
 *.user
 *.tmp
 steam_appid.txt
+Tests/**/bin/
+Tests/**/obj/
