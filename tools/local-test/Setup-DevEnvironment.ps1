@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     PROJECT: CASE UNKNOWN Windows 개발 PC 자동 환경 세팅 스크립트.
 .DESCRIPTION
@@ -109,6 +109,28 @@ if ($missing.Count -gt 0) {
         }
     } else {
         Write-SetupLog "자동 설치하려면 -InstallMissing 옵션을 사용하세요."
+    }
+}
+
+# 4-1. Unity Editor 자동 설치 (Unity CLI 감지 시 사용자 승인 후 실행)
+if (-not $matchingEditor) {
+    Write-SetupLog "Unity Editor ($($config.unityVersion) LTS)가 설치되어 있지 않습니다." "WARN"
+    if ($InstallMissing -and -not $DryRun) {
+        $unityCliAfter = Get-Command unity -ErrorAction SilentlyContinue
+        if ($unityCliAfter) {
+            $confirmEditor = Read-Host "Unity CLI로 Unity $($config.unityVersion) LTS를 설치하시겠습니까? (Y/N)"
+            if ($confirmEditor -in @("Y", "y")) {
+                Write-SetupLog "Unity CLI로 Editor 설치 실행: unity install lts"
+                & unity install lts
+            } else {
+                Write-SetupLog "사용자가 Unity Editor 설치를 건너뛰었습니다." "WARN"
+            }
+        } else {
+            Write-SetupLog "Unity Hub 설치 후 Unity Hub를 실행하여 'Installs > Install Editor > Unity $($config.unityVersion) LTS'를 설치하세요." "WARN"
+            Write-SetupLog "참고: Unity Hub 4.0+는 Unity CLI(unity install lts)를 함께 제공합니다." "INFO"
+        }
+    } else {
+        Write-SetupLog "Unity Editor 설치가 필요하면 -InstallMissing으로 실행하거나 Unity Hub에서 직접 설치하세요."
     }
 }
 
