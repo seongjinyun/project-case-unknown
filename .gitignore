@@ -16,3 +16,5 @@ Tests/**/bin/
 Tests/**/obj/
 logs/instances/*.log
 logs/setup/*.log
+tools/assets/cache/
+UnityGame/Assets/ThirdParty/
