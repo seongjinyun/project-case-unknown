@@ -1,0 +1,16 @@
+{
+  "unityVersion": "6000.7",
+  "defaultTestMode": "LocalLoopback",
+  "localHostAddress": "127.0.0.1",
+  "localPort": 7777,
+  "localBuildDir": "Builds/LocalTest",
+  "localExecutableName": "ProjectCaseUnknown.exe",
+  "instanceLogDir": "logs/instances",
+  "steamTestAppId": 480,
+  "tools": {
+    "gitWingetId": "Git.Git",
+    "gitLfsWingetId": "GitHub.GitLFS",
+    "dotnetSdkWingetId": "Microsoft.DotNet.SDK.8",
+    "unityHubWingetId": "Unity.UnityHub"
+  }
+}

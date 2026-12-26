@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using CaseUnknown.Chat;
 using CaseUnknown.Network.Core;
 using CaseUnknown.Network.Lobby;
 using CaseUnknown.Roles;
@@ -114,11 +115,9 @@ internal static class Program
             Assert(culpritCount == 1, $"Exactly 1 culprit assigned for {count} players");
         }
 
-        // Verify early 2-player dev mode
         core.AssignRoles(new ulong[] { 0, 1 }, new Random(7), allowEarlyTwoPlayerTest: true);
         Assert(core.AssignedCount == 2, "Early dev role assignment supports 2 players");
 
-        // Verify both host and client can become culprit across runs
         bool hostWasCulprit = false;
         bool clientWasCulprit = false;
         var rng = new Random(12345);
@@ -136,6 +135,35 @@ internal static class Program
 
         core.Reset();
         Assert(core.GetRoleForClient(0) == PlayerRole.Unassigned, "Reset clears assigned roles");
+
+        // 6. LocalTestConfig (Editor Host vs Build Client & Steam collision check)
+        var editorOpts = LocalTestConfig.ParseArgs(Array.Empty<string>(), isEditor: true);
+        Assert(editorOpts.Role == InstanceLaunchRole.Host && editorOpts.TestMode == NetworkTestMode.LocalLoopback, "Editor defaults to Host in LocalLoopback mode");
+
+        var clientOpts = LocalTestConfig.ParseArgs(
+            new[] { "--role=client", "--test-mode=local", "--instance-id=build client/1", "--port=7788" },
+            isEditor: false);
+        Assert(clientOpts.Role == InstanceLaunchRole.Client && clientOpts.Port == 7788, "CLI overrides client role and port");
+        Assert(clientOpts.InstanceId == "build_client_1", "InstanceId is sanitized for log paths");
+
+        var ts = new DateTime(2026, 12, 26, 12, 0, 0, DateTimeKind.Utc);
+        string hostLog = LocalTestConfig.BuildInstanceLogFilePath(editorOpts, ts);
+        string clientLog = LocalTestConfig.BuildInstanceLogFilePath(clientOpts, ts);
+        Assert(hostLog != clientLog, "Host and Client use separate instance log files");
+
+        Assert(LocalTestConfig.HasSteamAccountCollisionRisk(76561198000000001UL, 76561198000000001UL, NetworkTestMode.SteamAppId480),
+            "Detects same-account collision in Steam480 mode");
+        Assert(!LocalTestConfig.HasSteamAccountCollisionRisk(76561198000000001UL, 76561198000000001UL, NetworkTestMode.LocalLoopback),
+            "No Steam collision in LocalLoopback mode");
+
+        // 7. ChatRoutingRules
+        Assert(ChatRoutingRules.IsValidMessage("Hello"), "Accepts valid chat message");
+        Assert(!ChatRoutingRules.IsValidMessage("   "), "Rejects blank chat message");
+        Assert(!ChatRoutingRules.IsValidMessage(new string('a', ChatRoutingRules.MaxMessageLength + 1)), "Rejects overly long chat message");
+
+        ulong[] whisperPair = ChatRoutingRules.ResolveWhisperRecipients(0UL, 3UL);
+        Assert(whisperPair.Length == 2 && whisperPair[0] == 0UL && whisperPair[1] == 3UL,
+            "Whisper routes ONLY to sender and target");
 
         Console.WriteLine($"SUMMARY: {_passed} passed, {_failed} failed");
         return _failed == 0 ? 0 : 1;

@@ -14,3 +14,5 @@
 steam_appid.txt
 Tests/**/bin/
 Tests/**/obj/
+logs/instances/*.log
+logs/setup/*.log
